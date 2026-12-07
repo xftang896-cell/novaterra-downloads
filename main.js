@@ -68,6 +68,52 @@ function attachShareActions(root, pkg) {
   });
 }
 
+// One deadline per release, shared by the card, list and direct share entry.
+const deadlines = new Map();
+const buttons = new Map();
+let cooldownTimer;
+const timerKey = pkg => "nova-wait:"+pkg.id+":"+pkg.version;
+function remaining(pkg) {
+  const key=timerKey(pkg);
+  let until=deadlines.get(key)||0;
+  try { until=Math.max(until,Number(window.localStorage.getItem(key))||0); } catch {}
+  const ms=until-Date.now();
+  return ms>0 && ms<=10000 ? Math.ceil(ms/1000) : 0;
+}
+function cool(pkg) {
+  const key=timerKey(pkg), until=Date.now()+10000;
+  deadlines.set(key,until);
+  try { window.localStorage.setItem(key,String(until)); } catch {}
+  paintTimers();
+}
+function paintTimers(){
+  let waiting=false;
+  for(const [btn,info] of buttons){
+    const left=remaining(info.pkg);
+    if(left)waiting=true;
+    if(active?.go===btn)continue;
+    btn.setAttribute("aria-disabled",String(!!left || busy));
+    btn.setAttribute("aria-busy",String(!!left));
+    btn.textContent=left ? (api?"请稍候 ":"已请求 ")+left+" 秒" : info.label;
+  }
+  syncBatch();
+  if(waiting && !cooldownTimer){
+    cooldownTimer=window.setTimeout(()=>{cooldownTimer=null;paintTimers();},250);
+  }
+}
+function bindDownload(btn,pkg){
+  buttons.set(btn,{pkg,label:btn.textContent});
+  if(api)return;
+  const onDownload=event=>{
+    if(remaining(pkg)){event.preventDefault();return;}
+    cool(pkg);
+  };
+  btn.onclick=onDownload;
+  btn.onauxclick=event=>{if(event.button===1)onDownload(event);};
+}
+window.addEventListener?.("storage",e=>{if(e.key?.startsWith("nova-wait:"))paintTimers();});
+window.addEventListener?.("pageshow",paintTimers);
+
 function renderSpotlight() {
   const spotlight = $("#spotlight");
   const appId = new URLSearchParams(location.search).get("app");
@@ -82,6 +128,7 @@ function renderSpotlight() {
   download.href = pkg.urls[1];
   download.download = pkg.filename;
   download.textContent = "从 GitHub Releases 直接下载 ↓";
+  bindDownload(download,pkg);
   attachShareActions(spotlight, pkg);
 }
 
@@ -202,7 +249,10 @@ function syncBatch() {
   $("#select-all").checked=total>0&&selected.size===total;
   $("#select-all").indeterminate=selected.size>0&&selected.size<total;
   $("#selected-count").textContent="已选 "+selected.size+" 项";
-  $("#batch-copy").disabled=$("#batch-get").disabled=busy||!selected.size;
+  $("#batch-copy").disabled=busy||!selected.size;
+  const wait=visibleRows.reduce((n,{pkg})=>selected.has(pkg.id)?Math.max(n,remaining(pkg)):n,0);
+  $("#batch-get").disabled=busy||!selected.size||!!wait;
+  $("#batch-get").textContent=busy?"下载中…":wait?"请稍候 "+wait+" 秒":"下载所选";
   for(const row of visibleRows)row.pick.checked=selected.has(row.pkg.id);
 }
 $("#select-all").onchange=()=>{
@@ -221,10 +271,10 @@ $("#batch-copy").onclick=async()=>{
 };
 $("#batch-get").onclick=async()=>{
   const rows=picked();
-  if(busy||!rows.length)return;
+  if(busy||!rows.length||rows.some(({pkg})=>remaining(pkg)))return;
   if(!api){
     for(const {go} of rows)go.click();
-    statusBox.textContent="已向浏览器请求下载 "+rows.length+" 个文件。若浏览器拦截了多个下载，可逐个点击下载。";
+    if(rows.length>1)statusBox.textContent="若浏览器拦截多个下载，请允许后重试。";
     return;
   }
   const failed=[];
@@ -239,6 +289,7 @@ $("#batch-get").onclick=async()=>{
 };
 
 function render() {
+  buttons.clear();
   visibleRows=[];
   selected.clear();
   syncBatch();
@@ -269,6 +320,8 @@ function render() {
     if (!api) {
       getClient.href = client.urls[+line.value];
       getClient.download = client.filename;
+      getClient.textContent = "获取客户端 ↓";
+      bindDownload(getClient,client);
 
     }
   }
@@ -322,14 +375,13 @@ function render() {
     } else {
       go.href = app.urls[+line.value];
       go.download = app.filename;
-      go.onclick = () => {
-        statusBox.textContent = "若下载没有开始，请切换下载源后重试。";
-      };
+
     }
+    bindDownload(go,app);
     visibleRows.push({pkg:app,go,bar,pick});
     cards.append(row);
   }
-  syncBatch();
+  paintTimers();
 }
 
 function lock(value) {
@@ -338,18 +390,17 @@ function lock(value) {
   document.querySelectorAll("nav button,#line,#cpu,.pick,#select-all,#view-card,#view-list").forEach((button) => {
     button.disabled = value;
   });
-  document.querySelectorAll(".go").forEach((anchor) => {
-    anchor.setAttribute("aria-disabled", String(value));
-  });
+  paintTimers();
 }
 
 async function start(pkg, go, bar) {
-  if (busy) return;
+  if (busy || remaining(pkg)) return;
   lock(true);
   try { return await transfer(pkg,go,bar); } finally { lock(false); }
 }
 async function transfer(pkg, go, bar) {
   active = { pkg, bar, go };
+  cool(pkg);
   bar.hidden = false;
   const original = go.textContent;
   try {
@@ -364,7 +415,7 @@ async function transfer(pkg, go, bar) {
       return api.core.invoke("download_file", { url, pkg });
     });
     statusBox.textContent = pkg.name+" 校验通过，已保存到下载文件夹。";
-    go.textContent = "重新下载 ↓";
+    buttons.get(go).label = "重新下载 ↓";
     return true;
   } catch (error) {
     statusBox.textContent = "下载失败，请检查网络和可用空间后重试。";
@@ -373,6 +424,7 @@ async function transfer(pkg, go, bar) {
   } finally {
     bar.hidden = true;
     active = null;
+    paintTimers();
   }
 }
 
