@@ -1,0 +1,209 @@
+name: Publish verified download assets
+
+on:
+  push:
+    branches: [nova-publish]
+    paths:
+      - .github/publish-task.json
+      - .github/workflows/release.yml
+
+permissions:
+  contents: write
+
+concurrency:
+  group: novaterra-download-release-publish
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Download, verify, and publish release assets
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPOSITORY: ${{ github.repository }}
+        shell: bash
+        run: |
+          python3 - <<'PY'
+          import hashlib
+          import json
+          import os
+          import re
+          import subprocess
+          import tempfile
+          import time
+          import urllib.error
+          import urllib.parse
+          import urllib.request
+          from pathlib import Path
+
+          repository = os.environ["GH_REPOSITORY"]
+          task_path = Path(".github/publish-task.json")
+          tag_re = re.compile(r"[A-Za-z0-9][A-Za-z0-9._-]{0,127}\Z")
+          filename_re = re.compile(r"[A-Za-z0-9][A-Za-z0-9._+-]{0,199}\Z")
+          sha_re = re.compile(r"[0-9a-fA-F]{64}\Z")
+
+          def fail(message):
+              raise SystemExit(message)
+
+          def release_for(tag):
+              endpoint = "repos/{}/releases/tags/{}".format(
+                  repository, urllib.parse.quote(tag, safe="")
+              )
+              try:
+                  result = subprocess.run(
+                      ["gh", "api", endpoint],
+                      check=False,
+                      capture_output=True,
+                      text=True,
+                      timeout=60,
+                  )
+              except (OSError, subprocess.TimeoutExpired):
+                  fail("GitHub Releases 查询失败")
+              if result.returncode:
+                  if re.search(r"HTTP 404|404 Not Found", result.stderr, re.I):
+                      return None
+                  fail("GitHub Releases 查询失败")
+              try:
+                  return json.loads(result.stdout)
+              except json.JSONDecodeError:
+                  fail("GitHub Releases 接口返回格式错误")
+
+          def matching_asset(release, filename):
+              if release is None:
+                  return None
+              matches = [
+                  asset
+                  for asset in release.get("assets", [])
+                  if isinstance(asset, dict) and asset.get("name") == filename
+              ]
+              if len(matches) > 1:
+                  fail("Releases 中存在重复文件名，拒绝覆盖")
+              return matches[0] if matches else None
+
+          def verified_existing(tag, file_info):
+              deadline = time.monotonic() + 120
+              delay = 2
+              while True:
+                  release = release_for(tag)
+                  asset = matching_asset(release, file_info["filename"])
+                  if asset is None:
+                      return False
+                  digest = asset.get("digest")
+                  if isinstance(digest, str) and digest.lower().startswith("sha256:"):
+                      if (
+                          digest.split(":", 1)[1].lower() != file_info["sha256"]
+                          or asset.get("size") != file_info["size"]
+                      ):
+                          fail("Releases 已有文件的 SHA-256 或长度不匹配，拒绝覆盖")
+                      return True
+                  if time.monotonic() >= deadline:
+                      fail("GitHub Releases 尚未提供文件摘要，拒绝覆盖")
+                  time.sleep(delay)
+                  delay = min(delay * 2, 30)
+
+          try:
+              task = json.loads(task_path.read_text(encoding="utf-8"))
+          except (OSError, json.JSONDecodeError):
+              fail("发布任务 JSON 无法读取")
+          files = task.get("files") if isinstance(task, dict) else None
+          if not isinstance(files, list) or not files:
+              fail("发布任务没有文件")
+
+          normalized = []
+          seen = set()
+          for item in files:
+              if not isinstance(item, dict):
+                  fail("发布任务文件条目格式错误")
+              tag = item.get("tag")
+              filename = item.get("filename")
+              size = item.get("size")
+              sha256 = item.get("sha256")
+              if not isinstance(tag, str) or not tag_re.fullmatch(tag):
+                  fail("发布任务 tag 格式错误")
+              if not isinstance(filename, str) or not filename_re.fullmatch(filename):
+                  fail("发布任务文件名格式错误")
+              if isinstance(size, bool) or not isinstance(size, int) or size <= 0:
+                  fail("发布任务文件长度格式错误")
+              if not isinstance(sha256, str) or not sha_re.fullmatch(sha256):
+                  fail("发布任务 SHA-256 格式错误")
+              key = (tag, filename)
+              if key in seen:
+                  fail("发布任务包含重复文件")
+              seen.add(key)
+              normalized.append(
+                  {"tag": tag, "filename": filename, "size": size, "sha256": sha256.lower()}
+              )
+
+          with tempfile.TemporaryDirectory(prefix="nova-release-") as temp_dir:
+              downloaded = {}
+              for item in normalized:
+                  source = "https://www.novaterra.cn/downloads/files/" + urllib.parse.quote(
+                      item["filename"], safe=""
+                  )
+                  target = Path(temp_dir) / item["filename"]
+                  request = urllib.request.Request(source, headers={"User-Agent": "NovaTerra-Release-Workflow"})
+                  digest = hashlib.sha256()
+                  total = 0
+                  try:
+                      with urllib.request.urlopen(request, timeout=120) as response:
+                          with target.open("xb") as output:
+                              while True:
+                                  chunk = response.read(1024 * 1024)
+                                  if not chunk:
+                                      break
+                                  total += len(chunk)
+                                  if total > item["size"]:
+                                      fail("源站安装包长度超过清单值")
+                                  digest.update(chunk)
+                                  output.write(chunk)
+                  except SystemExit:
+                      raise
+                  except (urllib.error.URLError, TimeoutError, OSError):
+                      fail("无法从固定主站地址完整下载安装包")
+                  if total != item["size"] or digest.hexdigest() != item["sha256"]:
+                      fail("固定主站安装包的 SHA-256 或长度与任务不符")
+                  downloaded[(item["tag"], item["filename"])] = target
+
+              created_tags = set()
+              for item in normalized:
+                  tag = item["tag"]
+                  if verified_existing(tag, item):
+                      continue
+                  if tag not in created_tags and release_for(tag) is None:
+                      created = subprocess.run(
+                          [
+                              "gh",
+                              "release",
+                              "create",
+                              tag,
+                              "--repo",
+                              repository,
+                              "--target",
+                              "main",
+                              "--title",
+                              tag,
+                              "--notes",
+                              "由已核验的固定主站安装包自动创建。",
+                          ],
+                          check=False,
+                          capture_output=True,
+                          text=True,
+                          timeout=180,
+                      )
+                      if created.returncode and release_for(tag) is None:
+                          fail("无法创建 GitHub Release")
+                      created_tags.add(tag)
+                  asset_path = str(downloaded[(tag, item["filename"])])
+                  result = subprocess.run(
+                      ["gh", "release", "upload", tag, asset_path, "--repo", repository],
+                      check=False,
+                      capture_output=True,
+                      text=True,
+                      timeout=300,
+                  )
+                  if result.returncode:
+                      fail("GitHub Releases 上传失败，未尝试覆盖已有文件")
+          PY
