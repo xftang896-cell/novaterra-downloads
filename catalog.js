@@ -54,7 +54,27 @@ function supports(pkg, cpu) {
 
 const macFamily = (id) => id.replace(/-mac-(intel|x64|arm64)$/, "-mac");
 
+// Catalog versions have three components and an optional build number.
+function newerVersion(remote, local) {
+  const valid = v => typeof v === "string" && /^[0-9]+(?:\.[0-9]+){2,3}$/.test(v);
+  if (!valid(remote) || !valid(local)) return false;
+  const a = remote.split(".").map(BigInt), b = local.split(".").map(BigInt);
+  for (let i=0; i<4; i++) {
+    const x=a[i] ?? 0n, y=b[i] ?? 0n;
+    if (x !== y) return x > y;
+  }
+  return false;
+}
+
 const catalog = {
+  updateFor(config, platform, cpu, installed) {
+    if (!installed || installed.platform !== platform) return null;
+    if (platform === "mac" && installed.cpu !== cpu) return null;
+    const pkg = config.clients?.find(c => c.platform===platform && supports(c,cpu));
+    if (!pkg || !newerVersion(pkg.version,installed.version)) return null;
+    if (platform==="windows" && !/x64|x86_64|amd64/i.test(pkg.arch)) return null;
+    return pkg;
+  },
   async detectMac(nav, native, renderer) {
     if (native) {
       try {

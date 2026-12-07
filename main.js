@@ -21,6 +21,7 @@ function gpuRenderer() {
   return info ? gl.getParameter(info.UNMASKED_RENDERER_WEBGL) : "";
 }
 let config;
+let installed = null;
 let busy = false;
 let active;
 const requested = new URLSearchParams(location.search).get("os");
@@ -155,6 +156,7 @@ function lines(value) {
 }
 function bindInfo(root, pkg) {
   for (const button of root.querySelectorAll("[data-info]")) {
+    if (button.dataset.info === "changes") button.hidden = !lines(pkg.changes).length;
     button.onclick = () => showInfo(pkg, button.dataset.info);
   }
 }
@@ -308,27 +310,12 @@ function render() {
   chip.value = cpu;
   $("#cpu-help").hidden = Boolean(cpu);
   if (!api) $("#other").href = sites[mirror ? 0 : 1] + "?os=" + platform;
-  if (config) renderSpotlight();
-  const client = config && catalog.clientFor(config, platform, cpu);
-  const clientSection = $("#client");
-  clientSection.hidden = !client;
-  if (client) {
-    $("#client-version").textContent = "v" + client.version + " · 自动换线 · 文件校验";
-    attachShareActions(clientSection, client);
-    bindInfo(clientSection,client);
-    const getClient = $("#getclient");
-    getClient.hidden = Boolean(api);
-    if (!api) {
-      getClient.href = client.urls[+line.value];
-      getClient.download = client.filename;
-      getClient.textContent = "获取客户端 ↓";
-      bindDownload(getClient,client);
-
-    }
-  }
-
   if (!config) return;
+  if (!api) renderSpotlight();
+  const client = api ? catalog.updateFor(config,platform,cpu,installed)
+                     : catalog.clientFor(config,platform,cpu);
   const apps = catalog.select(config, platform, cpu);
+  if (client && !apps.some(a=>a.id===client.id)) apps.push(client);
   if (!apps.length) statusBox.textContent = platform !== "mac" ? "该系统暂无可下载的应用"
     : !cpu ? "未能自动识别芯片，请选择后下载。" : "暂未提供适用于此芯片的应用。";
   for (const app of apps) {
@@ -338,14 +325,17 @@ function render() {
     const ext = app.filename.split(".").pop().toUpperCase();
     const shudao = app.id.startsWith("shudao-");
     q("img").src = shudao ? "./shudao.png" : "./logo.svg";
-    q(".art").hidden = !shudao;
+    const isClient = app === client;
+    const update = isClient && !!api;
+    if (isClient) q("article").setAttribute("data-client", "");
+    q(".art").hidden = !shudao && !isClient;
     q("h2").textContent = app.name;
     q(".desc").textContent = app.remark || "";
     q(".meta").textContent = [
-      "v" + app.version,
+      update ? "当前 v"+installed.version+" → v"+app.version : "v"+app.version,
       app.arch,
-      (app.size / 1048576).toFixed(1) + " MB",
-    ].join(" · ");
+      app.size ? (app.size / 1048576).toFixed(1) + " MB" : "",
+    ].filter(Boolean).join(" · ");
     bindInfo(row,app);
     const pick=q(".pick");
     pick.hidden=apps.length<2;
@@ -359,7 +349,7 @@ function render() {
 
     const go = q(".go");
     const bar = q("progress");
-    go.textContent =
+    go.textContent = update ? "下载更新 ↓" :
       "下载 " +
       (mac ? "Mac" : platform === "android" ? "Android" : "Windows") +
       " 版 · " +
@@ -415,7 +405,9 @@ async function transfer(pkg, go, bar) {
       go.textContent = "正在下载…";
       return api.core.invoke("download_file", { url, pkg });
     });
-    statusBox.textContent = pkg.name+" 校验通过，已保存到下载文件夹。";
+    statusBox.textContent = pkg.id.startsWith("novaterra-")
+      ? "新版已保存到下载文件夹。退出新陆下载后，"+(pkg.platform==="mac"?"打开 DMG，替换旧版。":"打开新下载的 EXE。")
+      : pkg.name+" 校验通过，已保存到下载文件夹。";
     buttons.get(go).label = "重新下载 ↓";
     return true;
   } catch (error) {
@@ -458,12 +450,15 @@ async function init() {
     $("#other").hidden = false;
     $("#other").textContent = mirror ? "打开主站网页 ↗" : "打开备用网页 ↗";
     $("#hint").textContent = "下载失败时，可切换下载源。";
-    $("#client").hidden = false;
     render();
   }
 
   try {
     if (api) {
+      try {
+        installed = await api.core.invoke("running_client");
+        if (!requested && ["mac","windows"].includes(installed.platform)) platform=installed.platform;
+      } catch { installed=null; }
       config = await catalog.attempt(sites, 0, async (base, i) => {
         const data = catalog.validate(
           JSON.parse(await api.core.invoke("fetch_config", { url: base + (i ? "catalog.json" : "config.json") }))
