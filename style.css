@@ -1,0 +1,45 @@
+*{box-sizing:border-box}
+:root{font:14px -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;color:#241f1b;background:#faf9f6;--red:#e32a1b;--rule:#e6e1d9;--muted:#716961}
+body,h1,h2,p{margin:0}
+main{max-width:880px;margin:auto;padding:0 clamp(20px,5vw,42px) 18px}
+header,footer,.toolbar,.brand,nav,.title,#client{display:flex;align-items:center}
+header,.toolbar,footer{justify-content:space-between}
+header{height:82px;border-bottom:1px solid var(--rule)}
+.brand{font-weight:750;gap:9px;font-size:20px;letter-spacing:-.8px}
+nav{background:#edeae5;padding:4px;border-radius:12px}
+button,select,a,summary{font:inherit;cursor:pointer;color:inherit}
+button{border:none;background:none;padding:0}
+nav button{min-width:92px;height:32px;font-size:13px;font-weight:550;color:#68605a;border-radius:9px}
+nav button[aria-pressed=true]{background:white;box-shadow:0 1px 4px #311f1117;color:#1d1816}
+.toolbar{margin:27px 0 15px}
+h1{font-size:22px;letter-spacing:-.6px}
+label,summary,footer,#status,#client,.desc,details p{font-size:13px;color:var(--muted)}
+select{border:1px solid #dcd6ce;background:white;color:#272422;padding:5px 8px;border-radius:8px;margin-left:6px}
+article{position:relative;isolation:isolate;overflow:hidden;background:#fff;border-radius:20px;border:1px solid #e4ded6;box-shadow:0 7px 20px -14px #6a503232}
+.art{position:absolute;inset:0 0 0 49%;z-index:-1;background:url('./shudao.webp') 15% center/cover;mask-image:linear-gradient(90deg,transparent,#000 30%);-webkit-mask-image:linear-gradient(90deg,transparent,#000 30%)}
+.info{padding:29px 32px;width:56%}
+.title{gap:14px}
+h2{font-size:26px;line-height:1.18;letter-spacing:-1px}
+.desc{margin-top:5px}
+.meta{font-size:13px;line-height:1.6;margin:20px 0;color:#554f49;font-variant-numeric:tabular-nums}
+.go{background:var(--red);display:inline-flex;align-items:center;justify-content:center;color:white;padding:0 22px;min-height:44px;font-size:15px;font-weight:600;border-radius:12px;text-decoration:none;transition:background .15s;box-shadow:0 4px 10px #b8201514}
+.go:hover{background:#c82317}
+.go[aria-disabled=true],button:disabled{cursor:wait;opacity:.7}
+progress{width:92%;height:6px;accent-color:var(--red);margin-top:12px}
+details{margin:14px 2px 18px}
+summary{width:fit-content}
+details p{line-height:1.7;overflow-wrap:anywhere;margin-top:9px}
+.hash{font:12px/1.7 ui-monospace,monospace;user-select:all}
+footer,#client{border-top:1px solid var(--rule);padding:16px 0;gap:10px;flex-wrap:wrap}
+#client{font-size:13px}
+#client strong,footer a,footer button,#client a{color:#312b26;text-decoration:none;font-weight:600}
+#client a{margin-left:auto}
+footer a:hover,footer button:hover,#client a:hover,summary:hover{color:var(--red)}
+#status{color:#963720;overflow-wrap:anywhere;margin:12px 0;line-height:1.6}
+#status:empty,[hidden]{display:none!important}
+@media(min-width:900px) and (min-height:680px){main{padding-top:5vh}.info{padding:46px}.toolbar{margin:40px 0 20px}.meta{margin:26px 0}header{height:96px}}
+@media(max-width:620px){.info{width:70%;padding:24px 20px}.art{left:57%}nav button{min-width:74px}.meta{font-size:12px}.go{font-size:14px;padding:0 16px}}
+@media(max-width:470px){.brand{font-size:17px;gap:6px}.brand img{width:29px;height:29px}nav button{min-width:66px;font-size:12px}main{padding:0 15px}.info{width:100%}.art{left:57%;background-position:19% center;mask-image:linear-gradient(90deg,transparent,#000 60%)}.meta{max-width:175px}.go{background:#d92619}#client span{display:none}h1{font-size:20px}}
+@media(max-width:620px){select{font-size:16px}.go{padding:0 13px}}
+@media(max-width:470px){.meta{max-width:200px}.go{font-size:13px}.art{left:60%}}
+@media(max-width:470px){.meta{word-spacing:-1px;font-size:12px}}
