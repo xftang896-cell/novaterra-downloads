@@ -85,7 +85,124 @@ function renderSpotlight() {
   attachShareActions(spotlight, pkg);
 }
 
+let view = "card";
+try { if (window.localStorage.getItem("nova-view") === "list") view = "list"; } catch {}
+const selected = new Set();
+let visibleRows = [];
+const reader = $("#reader");
+function setView(next) {
+  view = next;
+  cards.dataset.view = next;
+  for (const mode of ["card","list"]) {
+    $("#view-" + mode).setAttribute("aria-pressed", String(next === mode));
+  }
+  try { window.localStorage.setItem("nova-view", next); } catch {}
+}
+$("#view-card").onclick = () => setView("card");
+$("#view-list").onclick = () => setView("list");
+setView(view);
+
+function lines(value) {
+  return typeof value === "string" ? value.split(/\r?\n/).map(x=>x.trim()).filter(Boolean) : [];
+}
+function bindInfo(root, pkg) {
+  for (const button of root.querySelectorAll("[data-info]")) {
+    button.onclick = () => showInfo(pkg, button.dataset.info);
+  }
+}
+function showInfo(pkg, tab) {
+  const mac = pkg.platform === "mac", win = pkg.platform === "windows";
+  const client = pkg.id.startsWith("novaterra-");
+  const system = mac ? "macOS" : win ? "Windows" : "Android";
+  $("#reader-title").textContent = pkg.name;
+  $("#reader-meta").textContent = [system,pkg.arch,"v" + pkg.version].filter(Boolean).join(" · ");
+  $("#reader img").src = pkg.id.startsWith("shudao-") ? "./shudao.png" : "./logo.svg";
+  bindInfo(reader,pkg);
+  reader.querySelectorAll("[data-info]").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.info===tab)));
+  const body = $("#reader-body");
+  body.replaceChildren();
+  const add=(tag,text,parent=body)=>{
+    const el=document.createElement(tag);
+    if(text)el.textContent=text;
+    parent.append(el);
+    return el;
+  };
+  const list=(tag,items)=>{
+    const el=add(tag);
+    for(const entry of items)add("li",entry,el);
+  };
+  if(tab==="intro"){
+    add("p",pkg.intro || pkg.remark || pkg.name);
+    if(lines(pkg.features).length)list("ul",lines(pkg.features));
+  }else if(tab==="changes"){
+    add("h3","v"+pkg.version+" 更新内容");
+    if(lines(pkg.changes).length)list("ul",lines(pkg.changes));
+    else add("p","这个版本暂未提供更新说明。");
+  }else{
+    const steps=lines(pkg.instructions);
+    const fallback=mac ? ["在「下载」里双击 DMG 文件。","把「"+pkg.name+"」拖到「应用程序」文件夹。","从「应用程序」打开「"+pkg.name+"」。"]
+        : win ? (client ? ["打开「下载」文件夹。","将下载的 EXE 移到常用文件夹。","双击运行，无需安装。"] : ["在「下载」中找到 EXE 安装包。","双击安装包，按提示完成安装。","从「开始」菜单打开「"+pkg.name+"」。"])
+        : ["在手机上打开下载的 APK。","确认应用名称和来源，按系统提示安装。","从桌面打开应用。"];
+    list("ol",steps.length?steps:fallback);
+    const help=add("details");
+    add("summary","看到系统安全提示怎么办？",help);
+    add("p",pkg.safety || "先确认文件来自新陆下载或对应的 GitHub 发布页。来源不明或系统提示有害时，请停止安装，不要关闭安全防护。",help);
+  }
+  if(!reader.open)reader.showModal();
+  reader.scrollTop=0;
+}
+$("#close-reader").onclick=()=>reader.close();
+reader.onclick=e=>{if(e.target===reader){
+  const r=reader.getBoundingClientRect();
+  if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)reader.close();
+}};
+
+function syncBatch() {
+  const total=visibleRows.length;
+  $("#batch").hidden=total<2;
+  $("#select-all").checked=total>0&&selected.size===total;
+  $("#select-all").indeterminate=selected.size>0&&selected.size<total;
+  $("#selected-count").textContent="已选 "+selected.size+" 项";
+  $("#batch-copy").disabled=$("#batch-get").disabled=busy||!selected.size;
+  for(const row of visibleRows)row.pick.checked=selected.has(row.pkg.id);
+}
+$("#select-all").onchange=()=>{
+  selected.clear();
+  if($("#select-all").checked)for(const row of visibleRows)selected.add(row.pkg.id);
+  syncBatch();
+};
+const picked=()=>visibleRows.filter(row=>selected.has(row.pkg.id));
+$("#batch-copy").onclick=async()=>{
+  const rows=picked();
+  if(!rows.length)return;
+  try{
+    await copyText(rows.map(({pkg})=>pkg.name+" · "+pkg.arch+"\n"+catalog.shareLinks(pkg).both).join("\n\n"));
+    statusBox.textContent="已复制 "+rows.length+" 个应用的主备链接。";
+  }catch{statusBox.textContent="复制失败，请允许访问剪贴板后重试。";}
+};
+$("#batch-get").onclick=async()=>{
+  const rows=picked();
+  if(busy||!rows.length)return;
+  if(!api){
+    for(const {go} of rows)go.click();
+    statusBox.textContent="已向浏览器请求下载 "+rows.length+" 个文件。若浏览器拦截了多个下载，可逐个点击下载。";
+    return;
+  }
+  const failed=[];
+  lock(true);
+  try{
+    for(const {pkg,go,bar} of rows){
+      if(await transfer(pkg,go,bar))selected.delete(pkg.id);
+      else failed.push(pkg.name);
+    }
+    statusBox.textContent="已下载 "+(rows.length-failed.length)+" 个应用。"+(failed.length?"下载失败："+failed.join("、")+"，可重试所选项。":"");
+  }finally{lock(false);syncBatch();}
+};
+
 function render() {
+  visibleRows=[];
+  selected.clear();
+  syncBatch();
   cards.replaceChildren();
   if (config) statusBox.textContent = "";
   const listed = [...(config?.apps || []), ...(config?.clients || [])];
@@ -107,6 +224,7 @@ function render() {
   if (client) {
     $("#client-version").textContent = "v" + client.version + " · 自动换线 · 文件校验";
     attachShareActions(clientSection, client);
+    bindInfo(clientSection,client);
     const getClient = $("#getclient");
     getClient.hidden = Boolean(api);
     if (!api) {
@@ -135,14 +253,15 @@ function render() {
       app.arch,
       (app.size / 1048576).toFixed(1) + " MB",
     ].join(" · ");
-    q(".help").textContent =
-      app.instructions ||
-      (mac
-        ? "适用于 " + app.arch + " 的 Mac。打开 DMG，将应用拖入「应用程序」。"
-        : platform === "android"
-          ? "适用于 Android。下载 APK 后按系统提示完成安装。"
-          : "适用于 Windows 10 / 11 x64。打开 EXE，按提示安装。");
-    q(".hash").textContent = app.filename + " ｜ SHA-256　" + app.sha256;
+    bindInfo(row,app);
+    const pick=q(".pick");
+    pick.hidden=apps.length<2;
+    pick.setAttribute("aria-label","选择"+app.name);
+    pick.onchange=()=>{
+      if(pick.checked)selected.add(app.id);
+      else selected.delete(app.id);
+      syncBatch();
+    };
     attachShareActions(row, app);
 
     const go = q(".go");
@@ -165,16 +284,19 @@ function render() {
       go.href = app.urls[+line.value];
       go.download = app.filename;
       go.onclick = () => {
-        statusBox.textContent = "若下载没有开始，请切换下载线路后重试。";
+        statusBox.textContent = "若下载没有开始，请切换下载源后重试。";
       };
     }
+    visibleRows.push({pkg:app,go,bar,pick});
     cards.append(row);
   }
+  syncBatch();
 }
 
 function lock(value) {
   busy = value;
-  document.querySelectorAll("nav button,#line,#cpu").forEach((button) => {
+  syncBatch();
+  document.querySelectorAll("nav button,#line,#cpu,.pick,#select-all,#view-card,#view-list").forEach((button) => {
     button.disabled = value;
   });
   document.querySelectorAll(".go").forEach((anchor) => {
@@ -185,11 +307,14 @@ function lock(value) {
 async function start(pkg, go, bar) {
   if (busy) return;
   lock(true);
+  try { return await transfer(pkg,go,bar); } finally { lock(false); }
+}
+async function transfer(pkg, go, bar) {
   active = { pkg, bar, go };
   bar.hidden = false;
   const original = go.textContent;
   try {
-    const path = await catalog.attempt(pkg.urls, +line.value, async (url, i) => {
+    await catalog.attempt(pkg.urls, +line.value, async (url, i) => {
       statusBox.textContent =
         +line.value === i
           ? "正在连接…"
@@ -199,15 +324,16 @@ async function start(pkg, go, bar) {
       go.textContent = "正在下载…";
       return api.core.invoke("download_file", { url, pkg });
     });
-    statusBox.textContent = "校验通过，已保存到 " + path;
+    statusBox.textContent = pkg.name+" 校验通过，已保存到下载文件夹。";
     go.textContent = "重新下载 ↓";
+    return true;
   } catch (error) {
-    statusBox.textContent = "下载失败，请检查网络和可用空间后重试。" + String(error);
+    statusBox.textContent = "下载失败，请检查网络和可用空间后重试。";
     go.textContent = original;
+    return false;
   } finally {
     bar.hidden = true;
     active = null;
-    lock(false);
   }
 }
 
@@ -239,7 +365,7 @@ async function init() {
   } else {
     $("#other").hidden = false;
     $("#other").textContent = mirror ? "打开主站网页 ↗" : "打开备用网页 ↗";
-    $("#hint").textContent = "下载失败时，可在上方切换下载线路。";
+    $("#hint").textContent = "下载失败时，可切换下载源。";
     $("#client").hidden = false;
     render();
   }
