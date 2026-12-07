@@ -140,7 +140,7 @@ jobs:
           with tempfile.TemporaryDirectory(prefix="nova-release-") as temp_dir:
               downloaded = {}
               for item in normalized:
-                  source = "https://www.novaterra.cn/downloads/files/" + urllib.parse.quote(
+                  source = "https://dl.novaterra.cn/downloads/files/" + urllib.parse.quote(
                       item["filename"], safe=""
                   )
                   target = Path(temp_dir) / item["filename"]
