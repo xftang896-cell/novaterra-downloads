@@ -1,17 +1,17 @@
 {
-  "requestId": "dd23a7b5c1634d4b85da1f9d297d59bb",
+  "requestId": "72f29e634f0c45e19178fec7f897ba40",
   "files": [
     {
-      "tag": "client-v1.2.0",
-      "filename": "NovaTerra-1.2.0-macos-arm64.dmg",
-      "size": 2472560,
-      "sha256": "2e5a383ceb8b36a0dcf4a3e1d6f9bd28d49d4ce69c2351a71c7fb6a05bc88c1c"
+      "tag": "client-v1.2.1",
+      "filename": "NovaTerra-1.2.1-macos-arm64.dmg",
+      "size": 3053056,
+      "sha256": "817e5fd38fbf26233d18a6eef02970e6ad9f98221293c72626286203269bdac4"
     },
     {
-      "tag": "client-v1.2.0",
-      "filename": "NovaTerra-1.2.0-windows-x64.exe",
-      "size": 4786176,
-      "sha256": "394a10a2115354ca4deef80a05e5b539cf5bcfc3de02fc6094b3ebd74fdf9e84"
+      "tag": "client-v1.2.1",
+      "filename": "NovaTerra-1.2.1-windows-x64.exe",
+      "size": 5367808,
+      "sha256": "deda4457ec337960edf6afa6cfe140886b3f11007dbf6da6453f4e2615d66fe4"
     }
   ]
 }
