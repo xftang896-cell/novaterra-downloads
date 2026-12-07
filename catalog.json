@@ -35,31 +35,31 @@
     {
       "id": "novaterra-mac",
       "name": "新陆下载器",
-      "version": "1.1.0",
+      "version": "1.1.1",
       "platform": "mac",
       "arch": "Apple 芯片",
       "remark": "多线路下载与文件校验",
-      "filename": "NovaTerra-1.1.0-macos-arm64.dmg",
-      "size": 2470223,
-      "sha256": "e1200b2887e79cfe3f7820588fe500673ab327a7d2e908b36b99dcfe4479becf",
+      "filename": "NovaTerra-1.1.1-macos-arm64.dmg",
+      "size": 2469497,
+      "sha256": "a04b5a42c9ec2c9edae00987ea73d21ce444b47265a6172cccaf795486d75446",
       "urls": [
-        "https://dl.novaterra.cn/downloads/files/NovaTerra-1.1.0-macos-arm64.dmg",
-        "https://github.com/xftang896-cell/novaterra-downloads/releases/download/client-v1.1.0/NovaTerra-1.1.0-macos-arm64.dmg"
+        "https://dl.novaterra.cn/downloads/files/NovaTerra-1.1.1-macos-arm64.dmg",
+        "https://github.com/xftang896-cell/novaterra-downloads/releases/download/client-v1.1.1/NovaTerra-1.1.1-macos-arm64.dmg"
       ]
     },
     {
       "id": "novaterra-windows",
       "name": "新陆下载器",
-      "version": "1.1.0",
+      "version": "1.1.1",
       "platform": "windows",
       "arch": "x64",
       "remark": "多线路下载与文件校验",
-      "filename": "NovaTerra-1.1.0-windows-x64.exe",
+      "filename": "NovaTerra-1.1.1-windows-x64.exe",
       "size": 4782080,
-      "sha256": "e171854b29192f71ee81e59d2cf18db036f225664404b89e295840de1a3978f3",
+      "sha256": "1d863fbfa84ac675ac549cf95b74773de1e99cb658e9624175bfaf620c4b2f13",
       "urls": [
-        "https://dl.novaterra.cn/downloads/files/NovaTerra-1.1.0-windows-x64.exe",
-        "https://github.com/xftang896-cell/novaterra-downloads/releases/download/client-v1.1.0/NovaTerra-1.1.0-windows-x64.exe"
+        "https://dl.novaterra.cn/downloads/files/NovaTerra-1.1.1-windows-x64.exe",
+        "https://github.com/xftang896-cell/novaterra-downloads/releases/download/client-v1.1.1/NovaTerra-1.1.1-windows-x64.exe"
       ]
     }
   ]
