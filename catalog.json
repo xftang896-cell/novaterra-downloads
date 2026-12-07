@@ -45,40 +45,40 @@
     {
       "id": "novaterra-mac",
       "name": "新陆下载器",
-      "version": "1.2.1",
+      "version": "1.2.2",
       "platform": "mac",
       "arch": "Apple 芯片",
       "remark": "集中下载应用，自动切换线路并校验文件。",
-      "filename": "NovaTerra-1.2.1-macos-arm64.dmg",
-      "size": 3053056,
-      "sha256": "817e5fd38fbf26233d18a6eef02970e6ad9f98221293c72626286203269bdac4",
+      "filename": "NovaTerra-1.2.2-macos-arm64.dmg",
+      "size": 3053103,
+      "sha256": "557d1ccef08c0dd954af5abb826b090746d9e954544d9f46cc017f53ba1c342f",
       "urls": [
-        "https://dl.novaterra.cn/downloads/files/NovaTerra-1.2.1-macos-arm64.dmg",
-        "https://github.com/xftang896-cell/novaterra-downloads/releases/download/client-v1.2.1/NovaTerra-1.2.1-macos-arm64.dmg"
+        "https://dl.novaterra.cn/downloads/files/NovaTerra-1.2.2-macos-arm64.dmg",
+        "https://github.com/xftang896-cell/novaterra-downloads/releases/download/client-v1.2.2/NovaTerra-1.2.2-macos-arm64.dmg"
       ],
       "intro": "新陆下载器帮你找到适合这台电脑的应用，下载后自动检查文件是否完整。",
       "features": "主站连不上时，自动尝试备用站。\n下载多个应用时，逐个显示进度。\n一次复制主站和 GitHub 备用链接。",
-      "changes": "Mac 首次打开时，可查看两步图解。\n点击截图可放大查看按钮位置。",
+      "changes": "下载按钮增加 10 秒等待，避免重复点击。\n下载未完成时继续显示实际进度。",
       "instructions": "在「下载」文件夹中双击 DMG 文件。\n把「新陆下载」拖到「应用程序」文件夹。\n打开「应用程序」，双击「新陆下载」。",
       "safety": "此版本尚未通过 Apple 公证。仅在确认来源可信、文件未被篡改时继续。若提示有害或已损坏，请停止安装。"
     },
     {
       "id": "novaterra-windows",
       "name": "新陆下载器",
-      "version": "1.2.1",
+      "version": "1.2.2",
       "platform": "windows",
       "arch": "x64",
       "remark": "集中下载应用，自动切换线路并校验文件。",
-      "filename": "NovaTerra-1.2.1-windows-x64.exe",
+      "filename": "NovaTerra-1.2.2-windows-x64.exe",
       "size": 5367808,
-      "sha256": "deda4457ec337960edf6afa6cfe140886b3f11007dbf6da6453f4e2615d66fe4",
+      "sha256": "29c23fc0303b3cd4361ff677943eea4539aecfe507d495639944bd8311f3e25b",
       "urls": [
-        "https://dl.novaterra.cn/downloads/files/NovaTerra-1.2.1-windows-x64.exe",
-        "https://github.com/xftang896-cell/novaterra-downloads/releases/download/client-v1.2.1/NovaTerra-1.2.1-windows-x64.exe"
+        "https://dl.novaterra.cn/downloads/files/NovaTerra-1.2.2-windows-x64.exe",
+        "https://github.com/xftang896-cell/novaterra-downloads/releases/download/client-v1.2.2/NovaTerra-1.2.2-windows-x64.exe"
       ],
       "intro": "新陆下载器帮你找到适合这台电脑的应用，下载后自动检查文件是否完整。",
       "features": "主站连不上时，自动尝试备用站。\n下载多个应用时，逐个显示进度。\n一次复制主站和 GitHub 备用链接。",
-      "changes": "Mac 首次打开时，可查看两步图解。\n点击截图可放大查看按钮位置。",
+      "changes": "下载按钮增加 10 秒等待，避免重复点击。\n下载未完成时继续显示实际进度。",
       "instructions": "在「下载」文件夹中找到 EXE 文件。\n把它移到桌面等常用位置。\n双击即可运行，无需安装。",
       "safety": "此版本没有发布者签名，Windows 可能提示「未知发布者」。请确认从 dl.novaterra.cn 或 xftang896-cell.github.io 的新陆下载页获取。若安全软件报告威胁或你不确定来源，请取消运行，不要关闭防护。"
     }
