@@ -6,14 +6,19 @@
       "version": "0.1.0",
       "platform": "mac",
       "arch": "Apple 芯片",
-      "remark": "小红书运营助手",
+      "remark": "采集小红书笔记，整理后导出 Excel。",
       "filename": "Shudao-0.1.0-macos-arm64.dmg",
       "size": 109653626,
       "sha256": "76678fd8e18eb8be2ffe30d2fae4fb522c9a39a271087b90ba6292d3a6d705ff",
       "urls": [
         "https://www.novaterra.cn/downloads/files/Shudao-0.1.0-macos-arm64.dmg",
         "https://github.com/xftang896-cell/novaterra-downloads/releases/download/shudao-v0.1.0/Shudao-0.1.0-macos-arm64.dmg"
-      ]
+      ],
+      "instructions": "在「下载」文件夹中双击 DMG 文件。\n把「薯道」拖到「应用程序」文件夹。\n打开「应用程序」，双击「薯道」。",
+      "intro": "薯道把小红书页面和运营工具放在同一个窗口，方便你边浏览边整理选题素材。",
+      "features": "用多个标签页对照不同笔记。\n在右侧面板采集笔记、查看记录。\n将整理好的记录导出为 Excel 表格。",
+      "changes": "桌面版支持多标签浏览和右侧工具面板。\n可采集笔记、查看记录并导出表格。",
+      "safety": "此版本尚未通过 Apple 公证，Mac 可能提示无法验证开发者。请确认从 dl.novaterra.cn 或 xftang896-cell.github.io 的新陆下载页获取。若提示文件有害、已损坏或来源不明，请停止安装，不要关闭安全防护。"
     },
     {
       "id": "shudao-windows",
@@ -21,46 +26,61 @@
       "version": "0.1.0",
       "platform": "windows",
       "arch": "x64",
-      "remark": "小红书运营助手",
+      "remark": "采集小红书笔记，整理后导出 Excel。",
       "filename": "Shudao-0.1.0-windows-x64.exe",
       "size": 88255269,
       "sha256": "8161a44280abc49e6d94ac172b772eb65b4da3568aba2e2ffa2db32906554e48",
       "urls": [
         "https://www.novaterra.cn/downloads/files/Shudao-0.1.0-windows-x64.exe",
         "https://github.com/xftang896-cell/novaterra-downloads/releases/download/shudao-v0.1.0/Shudao-0.1.0-windows-x64.exe"
-      ]
+      ],
+      "instructions": "在「下载」文件夹中双击 EXE 文件。\n按窗口提示完成安装。\n在「开始」菜单中搜索「薯道」并打开。",
+      "intro": "薯道把小红书页面和运营工具放在同一个窗口，方便你边浏览边整理选题素材。",
+      "features": "用多个标签页对照不同笔记。\n在右侧面板采集笔记、查看记录。\n将整理好的记录导出为 Excel 表格。",
+      "changes": "桌面版支持多标签浏览和右侧工具面板。\n可采集笔记、查看记录并导出表格。",
+      "safety": "此版本没有发布者签名，Windows 可能提示「未知发布者」。请确认从 dl.novaterra.cn 或 xftang896-cell.github.io 的新陆下载页获取。若安全软件报告威胁或你不确定来源，请取消运行，不要关闭防护。"
     }
   ],
   "clients": [
     {
       "id": "novaterra-mac",
       "name": "新陆下载器",
-      "version": "1.1.1",
+      "version": "1.2.0",
       "platform": "mac",
       "arch": "Apple 芯片",
-      "remark": "多线路下载与文件校验",
-      "filename": "NovaTerra-1.1.1-macos-arm64.dmg",
-      "size": 2469497,
-      "sha256": "a04b5a42c9ec2c9edae00987ea73d21ce444b47265a6172cccaf795486d75446",
+      "remark": "集中下载应用，自动切换线路并校验文件。",
+      "filename": "NovaTerra-1.2.0-macos-arm64.dmg",
+      "size": 2472560,
+      "sha256": "2e5a383ceb8b36a0dcf4a3e1d6f9bd28d49d4ce69c2351a71c7fb6a05bc88c1c",
       "urls": [
-        "https://www.novaterra.cn/downloads/files/NovaTerra-1.1.1-macos-arm64.dmg",
-        "https://github.com/xftang896-cell/novaterra-downloads/releases/download/client-v1.1.1/NovaTerra-1.1.1-macos-arm64.dmg"
-      ]
+        "https://www.novaterra.cn/downloads/files/NovaTerra-1.2.0-macos-arm64.dmg",
+        "https://github.com/xftang896-cell/novaterra-downloads/releases/download/client-v1.2.0/NovaTerra-1.2.0-macos-arm64.dmg"
+      ],
+      "intro": "新陆下载器帮你找到适合这台电脑的应用，下载后自动检查文件是否完整。",
+      "features": "主站连不上时，自动尝试备用站。\n下载多个应用时，逐个显示进度。\n一次复制主站和 GitHub 备用链接。",
+      "changes": "新增列表视图，记住你上次的选择。\n可查看产品介绍、更新日志和安装教程。\n有多款应用时，可批量下载或复制链接。",
+      "instructions": "在「下载」文件夹中双击 DMG 文件。\n把「新陆下载」拖到「应用程序」文件夹。\n打开「应用程序」，双击「新陆下载」。",
+      "safety": "此版本尚未通过 Apple 公证，Mac 可能提示无法验证开发者。请确认从 dl.novaterra.cn 或 xftang896-cell.github.io 的新陆下载页获取。若提示文件有害、已损坏或来源不明，请停止安装，不要关闭安全防护。"
     },
     {
       "id": "novaterra-windows",
       "name": "新陆下载器",
-      "version": "1.1.1",
+      "version": "1.2.0",
       "platform": "windows",
       "arch": "x64",
-      "remark": "多线路下载与文件校验",
-      "filename": "NovaTerra-1.1.1-windows-x64.exe",
-      "size": 4782080,
-      "sha256": "1d863fbfa84ac675ac549cf95b74773de1e99cb658e9624175bfaf620c4b2f13",
+      "remark": "集中下载应用，自动切换线路并校验文件。",
+      "filename": "NovaTerra-1.2.0-windows-x64.exe",
+      "size": 4786176,
+      "sha256": "394a10a2115354ca4deef80a05e5b539cf5bcfc3de02fc6094b3ebd74fdf9e84",
       "urls": [
-        "https://www.novaterra.cn/downloads/files/NovaTerra-1.1.1-windows-x64.exe",
-        "https://github.com/xftang896-cell/novaterra-downloads/releases/download/client-v1.1.1/NovaTerra-1.1.1-windows-x64.exe"
-      ]
+        "https://www.novaterra.cn/downloads/files/NovaTerra-1.2.0-windows-x64.exe",
+        "https://github.com/xftang896-cell/novaterra-downloads/releases/download/client-v1.2.0/NovaTerra-1.2.0-windows-x64.exe"
+      ],
+      "intro": "新陆下载器帮你找到适合这台电脑的应用，下载后自动检查文件是否完整。",
+      "features": "主站连不上时，自动尝试备用站。\n下载多个应用时，逐个显示进度。\n一次复制主站和 GitHub 备用链接。",
+      "changes": "新增列表视图，记住你上次的选择。\n可查看产品介绍、更新日志和安装教程。\n有多款应用时，可批量下载或复制链接。",
+      "instructions": "在「下载」文件夹中找到 EXE 文件。\n把它移到桌面等常用位置。\n双击即可运行，无需安装。",
+      "safety": "此版本没有发布者签名，Windows 可能提示「未知发布者」。请确认从 dl.novaterra.cn 或 xftang896-cell.github.io 的新陆下载页获取。若安全软件报告威胁或你不确定来源，请取消运行，不要关闭防护。"
     }
   ]
 }
