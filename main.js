@@ -110,6 +110,36 @@ function bindInfo(root, pkg) {
     button.onclick = () => showInfo(pkg, button.dataset.info);
   }
 }
+function openMacGuide(name) {
+  const dialog = $("#mac-guide"), image = $("#guide-image"), zoom = $("#guide-zoom");
+  const pages = [
+    ["mac-warning.png", "看到「Apple 无法验证」时，先点「完成」。", "未打开应用的提醒，左下角是完成按钮"],
+    ["mac-privacy.png", "打开「系统设置」→「隐私与安全性」，向下找到「"+name+"」。确认可信后点「仍要打开」，按提示确认。", "隐私与安全性设置下方的安全性区域，右侧是仍要打开按钮"]
+  ];
+  const scale = large => {
+    zoom.setAttribute("aria-pressed",String(large));
+    zoom.setAttribute("aria-label",large?"缩小截图":"放大截图");
+    zoom.scrollLeft=zoom.scrollTop=0;
+  };
+  zoom.onclick=()=>scale(zoom.getAttribute("aria-pressed")!=="true");
+  function page(i) {
+    const [file,caption,alt]=pages[i];
+    scale(false);
+    image.src="./"+file;
+    image.alt=alt;
+    $("#guide-title").textContent=name+" · 首次打开";
+    $("#guide-caption").textContent=caption;
+    $("#guide-count").textContent=(i+1)+" / 2 · 点击图片放大";
+    $("#guide-prev").disabled=i===0;
+    $("#guide-next").textContent=i?"完成":"下一步";
+    $("#guide-next").onclick=()=>i?dialog.close():page(1);
+    dialog.scrollTop=0;
+  }
+  $("#guide-prev").onclick=()=>page(0);
+  $("#guide-close").onclick=()=>dialog.close();
+  page(0);
+  dialog.showModal();
+}
 function showInfo(pkg, tab) {
   const mac = pkg.platform === "mac", win = pkg.platform === "windows";
   const client = pkg.id.startsWith("novaterra-");
@@ -145,8 +175,17 @@ function showInfo(pkg, tab) {
         : ["在手机上打开下载的 APK。","确认应用名称和来源，按系统提示安装。","从桌面打开应用。"];
     list("ol",steps.length?steps:fallback);
     const help=add("details");
-    add("summary","看到系统安全提示怎么办？",help);
+    const illustrated=mac && ["shudao-mac","novaterra-mac"].includes(pkg.id) && pkg.safety?.includes("尚未通过 Apple 公证");
+    add("summary",illustrated?"提示「Apple 无法验证」？查看图解":"看到系统安全提示怎么办？",help);
     add("p",pkg.safety || "先确认文件来自新陆下载或对应的 GitHub 发布页。来源不明或系统提示有害时，请停止安装，不要关闭安全防护。",help);
+    if(illustrated){
+      const name=client?"新陆下载":pkg.name;
+      if(!client)add("p","图中以「新陆下载」为例，请认准「"+name+"」。",help);
+      const show=add("button","查看两步图解 →",help);
+      show.className="guide-open";
+      show.onclick=()=>openMacGuide(name);
+      help.ontoggle=()=>{if(help.open)help.scrollIntoView?.({block:"nearest"});};
+    }
   }
   if(!reader.open)reader.showModal();
   reader.scrollTop=0;

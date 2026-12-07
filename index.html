@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>新陆下载 · NovaTerra</title>
 <link rel="icon" href="./logo.svg">
-<link rel="stylesheet" href="./style.css?v=120">
+<link rel="stylesheet" href="./style.css?v=121">
 </head>
 <body>
 <main>
@@ -32,6 +32,12 @@
 <div class="links"><button data-info="intro">产品介绍</button><button data-info="changes">更新日志</button><button data-info="install">安装教程</button></div>
 <section id="reader-body"></section>
 </dialog>
+<dialog id="mac-guide" aria-labelledby="guide-title">
+  <div class="guide-head"><h2 id="guide-title">Mac 首次打开</h2><button id="guide-close" aria-label="关闭图解">×</button></div>
+  <p id="guide-caption" aria-live="polite"></p>
+  <button id="guide-zoom" aria-label="放大截图" aria-pressed="false"><img id="guide-image" alt=""></button>
+  <div class="guide-actions"><button id="guide-prev">上一步</button><span id="guide-count"></span><button id="guide-next">下一步</button></div>
+</dialog>
 </main>
 <template id="card">
 <article>
@@ -50,5 +56,5 @@
 </article>
 
 </template>
-<script src="./catalog.js?v=120"></script><script src="./main.js?v=120"></script>
+<script src="./catalog.js?v=121"></script><script src="./main.js?v=121"></script>
 </body></html>
