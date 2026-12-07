@@ -7,7 +7,7 @@ const FALLBACK_CLIENTS = {
     arch: "Apple 芯片",
     filename: "NovaTerra-1.0.0-macos-arm64.dmg",
     urls: [
-      "https://www.novaterra.cn/downloads/files/NovaTerra-1.0.0-macos-arm64.dmg",
+      "https://dl.novaterra.cn/downloads/files/NovaTerra-1.0.0-macos-arm64.dmg",
       "https://github.com/xftang896-cell/novaterra-downloads/releases/download/client-v1.0.0/NovaTerra-1.0.0-macos-arm64.dmg",
     ],
   },
@@ -19,7 +19,7 @@ const FALLBACK_CLIENTS = {
     arch: "x64",
     filename: "NovaTerra-1.0.0-windows-x64.exe",
     urls: [
-      "https://www.novaterra.cn/downloads/files/NovaTerra-1.0.0-windows-x64.exe",
+      "https://dl.novaterra.cn/downloads/files/NovaTerra-1.0.0-windows-x64.exe",
       "https://github.com/xftang896-cell/novaterra-downloads/releases/download/client-v1.0.0/NovaTerra-1.0.0-windows-x64.exe",
     ],
   },
@@ -38,7 +38,7 @@ const isPackage = (pkg) =>
   Array.isArray(pkg.urls) &&
   pkg.urls.length === 2 &&
   pkg.urls[0] ===
-    "https://www.novaterra.cn/downloads/files/" + pkg.filename &&
+    "https://dl.novaterra.cn/downloads/files/" + pkg.filename &&
   pkg.urls[1].startsWith(
     "https://github.com/xftang896-cell/novaterra-downloads/releases/download/"
   ) &&
@@ -127,7 +127,7 @@ const catalog = {
       throw Error("分享链接无效");
     }
     const main =
-      "https://www.novaterra.cn/downloads/latest/" + pkg.id + "." + match[2].toLowerCase();
+      "https://dl.novaterra.cn/downloads/latest/" + pkg.id + "." + match[2].toLowerCase();
     const platform = ["mac", "windows", "android"].includes(pkg.platform)
       ? "&os=" + encodeURIComponent(pkg.platform)
       : "";

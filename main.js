@@ -1,6 +1,6 @@
 const $ = (selector) => document.querySelector(selector);
 const sites = [
-  "https://www.novaterra.cn/downloads/",
+  "https://dl.novaterra.cn/downloads/",
   "https://xftang896-cell.github.io/novaterra-downloads/",
 ];
 const api = window.__TAURI__;
@@ -248,13 +248,13 @@ async function init() {
     if (api) {
       config = await catalog.attempt(sites, 0, async (base, i) => {
         const data = catalog.validate(
-          JSON.parse(await api.core.invoke("fetch_config", { url: base + "config.json" }))
+          JSON.parse(await api.core.invoke("fetch_config", { url: base + (i ? "catalog.json" : "config.json") }))
         );
         line.value = String(i);
         return data;
       });
     } else {
-      config = catalog.validate(await (await fetch("./config.json", { cache: "no-store" })).json());
+      config = catalog.validate(await (await fetch(mirror ? "./catalog.json" : "./config.json", { cache: "no-store" })).json());
     }
     cpu = await catalog.detectMac(navigator, api ? () => api.core.invoke("mac_cpu") : null, gpuRenderer);
     render();
