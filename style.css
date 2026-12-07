@@ -164,8 +164,21 @@ article>.links{margin-top:9px}footer{padding:11px 0}
 @keyframes nova-load{to{transform:rotate(360deg)}}
 @media(prefers-reduced-motion:reduce){:is(a,#batch-get)[aria-busy=true]::before{animation:none}}
 
-/* Shared card geometry, with a warm orange ribbon for the downloader. */
-article[data-client] .art{background-position:42% 65%;filter:hue-rotate(20deg) saturate(.94)}
+/* Keep all three app badges visible as the card narrows. */
+article[data-client] .art{
+  background:#e7f4ff url('./center.webp') 56% center/cover no-repeat;
+  mask-image:linear-gradient(90deg,transparent,#000 27%);
+  -webkit-mask-image:linear-gradient(90deg,transparent,#000 27%);
+}
+@media(max-width:700px){
+  article[data-client] .art{left:53%;width:47%;aspect-ratio:1.31;margin-block:auto;background-size:cover;background-position:60% center;
+    mask-image:linear-gradient(90deg,transparent,#000 27%),linear-gradient(transparent,#000 22%,#000 78%,transparent);
+    mask-composite:intersect}
+}
+@media(max-width:550px){
+  article[data-client] .art{left:60%;width:40%;aspect-ratio:1.22;opacity:1;
+    mask-image:linear-gradient(90deg,transparent,#000 24%),linear-gradient(transparent,#000 17%,#000 83%,transparent)}
+}
 article[data-client] .title img{border-radius:10px}
 @media(min-width:621px){
  #cards:has(article+article) article{--pad:24px}
