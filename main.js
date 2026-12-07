@@ -289,33 +289,6 @@ $("#batch-get").onclick=async()=>{
   }finally{lock(false);syncBatch();}
 };
 
-function recoveryLink(row, app) {
-  const button = row.querySelector('.recover');
-  if (api || !app.id.startsWith('shudao-')) return;
-  const box = row.querySelector('.recovery');
-  button.hidden = false;
-  button.onclick = async () => {
-    button.disabled = true;
-    box.textContent = '正在查询可用版本…';
-    try {
-      const response = await fetch(sites[0] + 'desktop-update?id=' + encodeURIComponent(app.id), {cache:'no-store'});
-      if (!response.ok) throw Error();
-      const {stable, previous} = await response.json();
-      box.textContent = '先退出薯道并备份本地数据，保留用户目录。';
-      for (const entry of [stable, previous]) {
-        if (!entry || entry.id !== app.id || !/^[a-z0-9_.-]+\.(exe|dmg)$/i.test(entry.filename)) continue;
-        const link = document.createElement('a');
-        link.href = sites[0] + 'files/' + entry.filename;
-        link.textContent = (entry === stable ? '稳定版 v' : '上一稳定版 v') + entry.version;
-        box.append(link);
-      }
-      if (!previous) box.append(' 暂无更早的可用版本。');
-    } catch {
-      box.textContent = '暂时无法查询历史版本，请稍后重试。';
-    } finally { button.disabled = false; }
-  };
-}
-
 function render() {
   buttons.clear();
   visibleRows=[];
@@ -374,7 +347,6 @@ function render() {
       (app.size / 1048576).toFixed(1) + " MB",
     ].join(" · ");
     bindInfo(row,app);
-    recoveryLink(row,app);
     const pick=q(".pick");
     pick.hidden=apps.length<2;
     pick.setAttribute("aria-label","选择"+app.name);
