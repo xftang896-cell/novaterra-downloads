@@ -167,7 +167,8 @@ article>.links{margin-top:9px}footer,#client{padding:11px 0}
 #guide-prev{font-size:14px;color:inherit;padding:8px 4px}
 #guide-prev:disabled{opacity:.45;cursor:default}
 @media(max-width:370px){#mac-guide{padding:12px}.guide-actions{gap:4px;font-size:11px}#guide-next{padding:8px 10px}}
-a[aria-busy=true]{cursor:wait;font-variant-numeric:tabular-nums;white-space:nowrap}
-a[aria-busy=true]::before{content:"";display:inline-block;vertical-align:-.1em;width:.86em;height:.86em;margin-right:6px;border:2px solid currentColor;border-right-color:transparent;border-radius:50%;animation:nova-load .8s linear infinite}
+:is(a,#batch-get)[aria-busy=true]{cursor:wait;font-variant-numeric:tabular-nums;white-space:nowrap}
+:is(a,#batch-get)[aria-busy=true]::before{content:"";display:inline-block;vertical-align:-.1em;width:.86em;height:.86em;margin-right:6px;border:2px solid currentColor;border-right-color:transparent;border-radius:50%;animation:nova-load .8s linear infinite}
 @keyframes nova-load{to{transform:rotate(360deg)}}
-@media(prefers-reduced-motion:reduce){a[aria-busy=true]::before{animation:none}}
+@media(prefers-reduced-motion:reduce){:is(a,#batch-get)[aria-busy=true]::before{animation:none}}
+.recover{background:none;border:0;padding:6px 0;color:#805731;font-size:12px;cursor:pointer}.recovery{font-size:12px;line-height:1.65}.recovery a{display:inline-block;margin-right:12px;text-decoration:underline;color:#805731}

@@ -94,7 +94,8 @@ function paintTimers(){
     if(active?.go===btn)continue;
     btn.setAttribute("aria-disabled",String(!!left || busy));
     btn.setAttribute("aria-busy",String(!!left));
-    btn.textContent=left ? (api?"请稍候 ":"已请求 ")+left+" 秒" : info.label;
+    const label = left ? (api ? "请稍候 "+left+" 秒" : "下载中") : info.label;
+    if (btn.textContent !== label) btn.textContent = label;
   }
   syncBatch();
   if(waiting && !cooldownTimer){
@@ -252,7 +253,8 @@ function syncBatch() {
   $("#batch-copy").disabled=busy||!selected.size;
   const wait=visibleRows.reduce((n,{pkg})=>selected.has(pkg.id)?Math.max(n,remaining(pkg)):n,0);
   $("#batch-get").disabled=busy||!selected.size||!!wait;
-  $("#batch-get").textContent=busy?"下载中…":wait?"请稍候 "+wait+" 秒":"下载所选";
+  $("#batch-get").setAttribute("aria-busy",String(!api && !!wait));
+  $("#batch-get").textContent=busy?"下载中…":wait?(api?"请稍候 "+wait+" 秒":"下载中"):"下载所选";
   for(const row of visibleRows)row.pick.checked=selected.has(row.pkg.id);
 }
 $("#select-all").onchange=()=>{
@@ -274,7 +276,6 @@ $("#batch-get").onclick=async()=>{
   if(busy||!rows.length||rows.some(({pkg})=>remaining(pkg)))return;
   if(!api){
     for(const {go} of rows)go.click();
-    if(rows.length>1)statusBox.textContent="若浏览器拦截多个下载，请允许后重试。";
     return;
   }
   const failed=[];
@@ -287,6 +288,33 @@ $("#batch-get").onclick=async()=>{
     statusBox.textContent="已下载 "+(rows.length-failed.length)+" 个应用。"+(failed.length?"下载失败："+failed.join("、")+"，可重试所选项。":"");
   }finally{lock(false);syncBatch();}
 };
+
+function recoveryLink(row, app) {
+  const button = row.querySelector('.recover');
+  if (api || !app.id.startsWith('shudao-')) return;
+  const box = row.querySelector('.recovery');
+  button.hidden = false;
+  button.onclick = async () => {
+    button.disabled = true;
+    box.textContent = '正在查询可用版本…';
+    try {
+      const response = await fetch(sites[0] + 'desktop-update?id=' + encodeURIComponent(app.id), {cache:'no-store'});
+      if (!response.ok) throw Error();
+      const {stable, previous} = await response.json();
+      box.textContent = '先退出薯道并备份本地数据，保留用户目录。';
+      for (const entry of [stable, previous]) {
+        if (!entry || entry.id !== app.id || !/^[a-z0-9_.-]+\.(exe|dmg)$/i.test(entry.filename)) continue;
+        const link = document.createElement('a');
+        link.href = sites[0] + 'files/' + entry.filename;
+        link.textContent = (entry === stable ? '稳定版 v' : '上一稳定版 v') + entry.version;
+        box.append(link);
+      }
+      if (!previous) box.append(' 暂无更早的可用版本。');
+    } catch {
+      box.textContent = '暂时无法查询历史版本，请稍后重试。';
+    } finally { button.disabled = false; }
+  };
+}
 
 function render() {
   buttons.clear();
@@ -346,6 +374,7 @@ function render() {
       (app.size / 1048576).toFixed(1) + " MB",
     ].join(" · ");
     bindInfo(row,app);
+    recoveryLink(row,app);
     const pick=q(".pick");
     pick.hidden=apps.length<2;
     pick.setAttribute("aria-label","选择"+app.name);
