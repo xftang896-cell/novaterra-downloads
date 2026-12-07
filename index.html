@@ -12,14 +12,20 @@
 <header>
 <div class="brand"><img src="./logo.svg" alt="" width="35" height="35">新陆下载</div>
 <nav aria-label="目标系统">
-<button data-os="mac">macOS</button><button data-os="windows">Windows</button>
+<button data-os="mac">macOS</button><button data-os="windows">Windows</button><button hidden data-os="android">Android</button>
 </nav>
 </header>
 <section class="toolbar"><h1>桌面应用</h1><label>下载源 <select id="line" aria-label="下载线路"><option value="0">主站</option><option value="1">备用站</option></select></label></section>
+<div id="mac-choice" hidden><label>Mac 芯片<select id="cpu"><option value="">请选择芯片</option><option value="arm64">Apple 芯片</option><option value="x64">Intel 处理器</option></select></label>
+<span id="cpu-help">点左上角  → 关于本机，查看“芯片”或“处理器”。</span></div>
+<section hidden id="spotlight" class="spotlight" aria-label="指定应用下载">
+<div class="spotlight-info"><span class="eyebrow">GitHub Releases 最新版</span><h2 id="spotlight-name"></h2><p id="spotlight-meta"></p></div>
+<div class="spotlight-actions"><a id="spotlight-get"></a><details class="share"><summary>复制分享链接</summary><div class="share-actions"><button class="copy-main">主站链接</button><button class="copy-github">GitHub 链接</button><button class="copy-both">两条一起复制</button></div></details></div>
+</section>
 <div id="cards"></div>
 <p id="status" role="status">正在获取应用列表…</p>
 <footer><span id="hint"></span><button hidden id="folder">打开下载文件夹 ↗</button><a hidden id="other">切换到备用站 ↗</a></footer>
-<div hidden id="client"><strong>新陆下载器</strong><span>自动换线 · 文件校验</span><a id="getclient">获取客户端 ↓</a></div>
+<div hidden id="client"><div class="client-name"><strong>新陆下载器</strong><span id="client-version"></span></div><a id="getclient">获取客户端 ↓</a><details class="share"><summary>复制分享链接</summary><div class="share-actions"><button class="copy-main">主站链接</button><button class="copy-github">GitHub 链接</button><button class="copy-both">两条一起复制</button></div></details></div>
 </main>
 <template id="card">
 <article>
@@ -28,6 +34,7 @@
 <p class="meta"></p>
 <a class="go" role="button" tabindex="0"></a>
 <progress hidden max="100" value="0"></progress>
+<details class="share"><summary>复制分享链接</summary><div class="share-actions"><button class="copy-main">主站链接</button><button class="copy-github">GitHub 链接</button><button class="copy-both">两条一起复制</button></div></details>
 </div>
 <div class="art"></div>
 </article>
