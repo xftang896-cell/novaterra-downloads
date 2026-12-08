@@ -3,21 +3,21 @@
     {
       "id": "shudao-mac",
       "name": "薯道",
-      "version": "0.1.1",
+      "version": "0.1.2",
       "platform": "mac",
       "arch": "Apple 芯片",
       "remark": "采集小红书笔记，整理后导出 Excel。",
-      "filename": "shudao-mac-0.1.1.dmg",
-      "size": 133709657,
-      "sha256": "aaac1f55699563bd9388d1df0375930f51cb0712172589473ba47166fa6c19b9",
+      "filename": "shudao-mac-0.1.2.dmg",
+      "size": 134028110,
+      "sha256": "35a9e7fd7779469584bf7ef2cd44c173b6df401ed940f1e475ff4d053200cd95",
       "urls": [
-        "https://dl.novaterra.cn/downloads/files/shudao-mac-0.1.1.dmg",
-        "https://github.com/xftang896-cell/novaterra-downloads/releases/download/shudao-mac-v0.1.1/shudao-mac-0.1.1.dmg"
+        "https://dl.novaterra.cn/downloads/files/shudao-mac-0.1.2.dmg",
+        "https://github.com/xftang896-cell/novaterra-downloads/releases/download/shudao-mac-v0.1.2/shudao-mac-0.1.2.dmg"
       ],
       "instructions": "退出旧版薯道，双击下载的 DMG 文件。\n把「薯道」拖到「应用程序」文件夹，按提示替换旧版。\n在「应用程序」里打开「薯道」。",
       "intro": "薯道把小红书页面和运营工具放在同一个窗口，方便你边浏览边整理选题素材。",
       "features": "用多个标签页对照不同笔记。\n在右侧面板采集笔记、查看记录。\n将整理好的记录导出为 Excel 表格。",
-      "changes": "修复首次打开时右侧工具面板空白、无法登录的问题。",
+      "changes": "新增账号多开：多个小红书账号各自独立窗口，切换不用重复登录。\n选好行业后，AI 评论会自动贴合该行业常聊的话题。\n修复发布页填入：页面加载慢时也能带回标题和描述。",
       "safety": "此版本尚未通过 Apple 公证。仅在确认来源可信、文件未被篡改时继续。若提示有害或已损坏，请停止安装。"
     },
     {
