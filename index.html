@@ -5,9 +5,10 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>新陆下载 · NovaTerra</title>
 <link rel="icon" href="./logo.svg">
-<link rel="stylesheet" href="./style.css?v=131">
+<link rel="stylesheet" href="./style.css?v=132">
 </head>
 <body>
+<div id="copy-toast" role="status" aria-live="polite" aria-atomic="true" hidden></div>
 <main>
 <header>
 <div class="brand"><img src="./logo.svg" alt="" width="35" height="35">新陆下载</div>
@@ -20,7 +21,7 @@
 <span id="cpu-help">点左上角  → 关于本机，查看“芯片”或“处理器”。</span></div>
 <section hidden id="spotlight" class="spotlight" aria-label="指定应用下载">
 <div class="spotlight-info"><span class="eyebrow">GitHub Releases 最新版</span><h2 id="spotlight-name"></h2><p id="spotlight-meta"></p></div>
-<div class="spotlight-actions"><a id="spotlight-get"></a><details class="share"><summary>复制分享链接</summary><div class="share-actions"><button class="copy-main">主站链接</button><button class="copy-github">GitHub 链接</button><button class="copy-both">两条一起复制</button></div></details></div>
+<div class="spotlight-actions"><a id="spotlight-get"></a><details class="share"><summary>复制分享链接</summary><div class="share-actions"><button class="copy-main" title="主站">复制链接1</button><button class="copy-github" title="GitHub 备用站">复制链接2</button></div></details></div>
 </section>
 <div id="batch" hidden><label><input type="checkbox" id="select-all"> 全选</label><span id="selected-count"></span><button id="batch-copy" disabled>复制链接</button><button id="batch-get" disabled>下载所选</button></div>
 <div id="cards" data-view="card"></div>
@@ -46,7 +47,7 @@
 <p class="meta"></p>
 <div class="actions"><a class="go" role="button" tabindex="0"></a>
 
-<details class="share"><summary>复制分享链接</summary><div class="share-actions"><button class="copy-main">主站链接</button><button class="copy-github">GitHub 链接</button><button class="copy-both">两条一起复制</button></div></details>
+<details class="share"><summary>复制分享链接</summary><div class="share-actions"><button class="copy-main" title="主站">复制链接1</button><button class="copy-github" title="GitHub 备用站">复制链接2</button></div></details>
 </div>
 <progress hidden max="100" value="0"></progress>
 </div>
@@ -55,5 +56,5 @@
 </article>
 
 </template>
-<script src="./catalog.js?v=130"></script><script src="./main.js?v=130"></script>
+<script src="./catalog.js?v=130"></script><script src="./main.js?v=132"></script>
 </body></html>

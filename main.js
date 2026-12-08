@@ -50,23 +50,24 @@ async function copyText(value) {
   if (!copied) throw Error("剪贴板不可用");
 }
 
+let toastTimer;
+async function copyWithFeedback(value) {
+  const toast = $("#copy-toast");
+  try {
+    await copyText(value);
+    toast.textContent = "复制成功";
+  } catch {
+    toast.textContent = "复制失败，请允许访问剪贴板后重试";
+  }
+  toast.hidden = false;
+  window.clearTimeout(toastTimer);
+  toastTimer = window.setTimeout(() => { toast.hidden = true; }, 1800);
+}
+
 function attachShareActions(root, pkg) {
   const links = catalog.shareLinks(pkg);
-  [
-    [".copy-main", links.main, "主站链接"],
-    [".copy-github", links.github, "GitHub 链接"],
-    [".copy-both", links.both, "两条链接"],
-  ].forEach(([selector, value, label]) => {
-    const button = root.querySelector(selector);
-    button.onclick = async () => {
-      try {
-        await copyText(value);
-        statusBox.textContent = "已复制" + label + "。";
-      } catch {
-        statusBox.textContent = "复制失败，请允许剪贴板访问后重试。";
-      }
-    };
-  });
+  root.querySelector(".copy-main").onclick = () => copyWithFeedback(links.main);
+  root.querySelector(".copy-github").onclick = () => copyWithFeedback(links.github);
 }
 
 // One deadline per release, shared by the card, list and direct share entry.
@@ -268,10 +269,7 @@ const picked=()=>visibleRows.filter(row=>selected.has(row.pkg.id));
 $("#batch-copy").onclick=async()=>{
   const rows=picked();
   if(!rows.length)return;
-  try{
-    await copyText(rows.map(({pkg})=>pkg.name+" · "+pkg.arch+"\n"+catalog.shareLinks(pkg).both).join("\n\n"));
-    statusBox.textContent="已复制 "+rows.length+" 个应用的主备链接。";
-  }catch{statusBox.textContent="复制失败，请允许访问剪贴板后重试。";}
+  await copyWithFeedback(rows.map(({pkg})=>pkg.name+" · "+pkg.arch+"\n"+catalog.shareLinks(pkg).both).join("\n\n"));
 };
 $("#batch-get").onclick=async()=>{
   const rows=picked();
