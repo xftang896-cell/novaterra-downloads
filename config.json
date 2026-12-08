@@ -23,21 +23,21 @@
     {
       "id": "shudao-windows",
       "name": "薯道",
-      "version": "0.1.1",
+      "version": "0.1.2",
       "platform": "windows",
       "arch": "x64",
       "remark": "采集小红书笔记，整理后导出 Excel。",
-      "filename": "shudao-windows-0.1.1.exe",
-      "size": 101255469,
-      "sha256": "25213c6e1b869786aed3ff0d8ea2eeb1ce7d99d3bdfdc3cd94175a355d3b1354",
+      "filename": "shudao-windows-0.1.2.exe",
+      "size": 101409353,
+      "sha256": "964a7db8786e1996ee8d4635a0163e99d17a7e8e3b25ddf6769682e2bdf53302",
       "urls": [
-        "https://www.novaterra.cn/downloads/files/shudao-windows-0.1.1.exe",
-        "https://github.com/xftang896-cell/novaterra-downloads/releases/download/shudao-windows-v0.1.1/shudao-windows-0.1.1.exe"
+        "https://www.novaterra.cn/downloads/files/shudao-windows-0.1.2.exe",
+        "https://github.com/xftang896-cell/novaterra-downloads/releases/download/shudao-windows-v0.1.2/shudao-windows-0.1.2.exe"
       ],
       "instructions": "退出旧版薯道，双击下载的 EXE 文件。\n按提示完成安装。\n在「开始」菜单中搜索「薯道」并打开。",
       "intro": "薯道把小红书页面和运营工具放在同一个窗口，方便你边浏览边整理选题素材。",
       "features": "用多个标签页对照不同笔记。\n在右侧面板采集笔记、查看记录。\n将整理好的记录导出为 Excel 表格。",
-      "changes": "修复首次打开时右侧工具面板空白、无法登录的问题。",
+      "changes": "新增账号多开：多个小红书账号各自独立窗口，切换不用重复登录。\n选好行业后，AI 评论会自动贴合该行业常聊的话题。\n修复发布页填入：页面加载慢时也能带回标题和描述。",
       "safety": "此版本没有发布者签名，Windows 可能提示「未知发布者」。请确认从 dl.novaterra.cn 或 xftang896-cell.github.io 的新陆下载页获取。若安全软件报告威胁或你不确定来源，请取消运行，不要关闭防护。"
     }
   ],
