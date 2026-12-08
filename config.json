@@ -39,6 +39,26 @@
       "features": "用多个标签页对照不同笔记。\n在右侧面板采集笔记、查看记录。\n将整理好的记录导出为 Excel 表格。",
       "changes": "新增账号多开：多个小红书账号各自独立窗口，切换不用重复登录。\n选好行业后，AI 评论会自动贴合该行业常聊的话题。\n修复发布页填入：页面加载慢时也能带回标题和描述。",
       "safety": "此版本没有发布者签名，Windows 可能提示「未知发布者」。请确认从 dl.novaterra.cn 或 xftang896-cell.github.io 的新陆下载页获取。若安全软件报告威胁或你不确定来源，请取消运行，不要关闭防护。"
+    },
+    {
+      "id": "shudao-mac-intel",
+      "platform": "mac",
+      "name": "薯道",
+      "arch": "Intel 芯片",
+      "remark": "采集小红书笔记，整理后导出 Excel。",
+      "instructions": "退出旧版薯道，双击下载的 DMG 文件。\n把「薯道」拖到「应用程序」文件夹。\n在「应用程序」里打开「薯道」。",
+      "intro": "薯道把小红书页面和运营工具放在同一个窗口，方便你边浏览边整理选题素材。",
+      "features": "用多个标签页对照不同笔记。\n在右侧面板采集笔记、查看记录。\n将整理好的记录导出为 Excel 表格。",
+      "changes": "首个 Intel 芯片 Mac 版本，功能与 Apple 芯片版一致。",
+      "safety": "此版本尚未通过 Apple 公证。仅在确认来源可信、文件未被篡改时继续。若提示有害或已损坏，请停止安装。",
+      "filename": "shudao-mac-intel-0.1.2.dmg",
+      "size": 142011731,
+      "sha256": "d5392ea27464fbc6060fca9ff8f09a339eff0ee6ef16c79d76b440d618fb9a11",
+      "version": "0.1.2",
+      "urls": [
+        "https://www.novaterra.cn/downloads/files/shudao-mac-intel-0.1.2.dmg",
+        "https://github.com/xftang896-cell/novaterra-downloads/releases/download/shudao-mac-intel-v0.1.2/shudao-mac-intel-0.1.2.dmg"
+      ]
     }
   ],
   "clients": [
