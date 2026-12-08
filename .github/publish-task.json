@@ -1,17 +1,17 @@
 {
-  "requestId": "72769bf1919642f694d9b5d8e6e1e216",
+  "requestId": "6a864c44dea04ee9a1ac8cef514b349e",
   "files": [
     {
-      "tag": "client-v1.3.2",
-      "filename": "NovaTerra-1.3.2-macos-arm64.dmg",
-      "size": 3098143,
-      "sha256": "99eeac7c7aaab0b79a1afe270925a47dfb111a50e60dd8968afc360da2b96afd"
+      "tag": "shudao-mac-v0.1.1",
+      "filename": "shudao-mac-0.1.1.dmg",
+      "size": 133709657,
+      "sha256": "aaac1f55699563bd9388d1df0375930f51cb0712172589473ba47166fa6c19b9"
     },
     {
-      "tag": "client-v1.3.2",
-      "filename": "NovaTerra-1.3.2-windows-x64.exe",
-      "size": 5410304,
-      "sha256": "819824fc15a62b37d969cff3adbf77e9e7a175169d59314a7eb84c24a1c2ab01"
+      "tag": "shudao-windows-v0.1.1",
+      "filename": "shudao-windows-0.1.1.exe",
+      "size": 101255469,
+      "sha256": "25213c6e1b869786aed3ff0d8ea2eeb1ce7d99d3bdfdc3cd94175a355d3b1354"
     }
   ]
 }
