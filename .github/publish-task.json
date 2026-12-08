@@ -1,11 +1,11 @@
 {
-  "requestId": "e39afedfc1e04a728aa1d38c1bd8a050",
+  "requestId": "0d872c1b22a647b8ad9ddbb98a0e99af",
   "files": [
     {
-      "tag": "shudao-mac-intel-v0.1.2",
-      "filename": "shudao-mac-intel-0.1.2.dmg",
-      "size": 142011731,
-      "sha256": "d5392ea27464fbc6060fca9ff8f09a339eff0ee6ef16c79d76b440d618fb9a11"
+      "tag": "shudao-windows-portable-v0.1.2",
+      "filename": "shudao-windows-portable-0.1.2.exe",
+      "size": 93921785,
+      "sha256": "302d4bfa44abeb2389e7fb2f267ebece890dfb45eb302f0322bd17ff61fbfb26"
     }
   ]
 }
