@@ -3,41 +3,41 @@
     {
       "id": "shudao-mac",
       "name": "薯道",
-      "version": "0.1.0",
+      "version": "0.1.1",
       "platform": "mac",
       "arch": "Apple 芯片",
       "remark": "采集小红书笔记，整理后导出 Excel。",
-      "filename": "Shudao-0.1.0-macos-arm64.dmg",
-      "size": 109653626,
-      "sha256": "76678fd8e18eb8be2ffe30d2fae4fb522c9a39a271087b90ba6292d3a6d705ff",
+      "filename": "shudao-mac-0.1.1.dmg",
+      "size": 133709657,
+      "sha256": "aaac1f55699563bd9388d1df0375930f51cb0712172589473ba47166fa6c19b9",
       "urls": [
-        "https://dl.novaterra.cn/downloads/files/Shudao-0.1.0-macos-arm64.dmg",
-        "https://github.com/xftang896-cell/novaterra-downloads/releases/download/shudao-v0.1.0/Shudao-0.1.0-macos-arm64.dmg"
+        "https://dl.novaterra.cn/downloads/files/shudao-mac-0.1.1.dmg",
+        "https://github.com/xftang896-cell/novaterra-downloads/releases/download/shudao-mac-v0.1.1/shudao-mac-0.1.1.dmg"
       ],
-      "instructions": "在「下载」文件夹中双击 DMG 文件。\n把「薯道」拖到「应用程序」文件夹。\n打开「应用程序」，双击「薯道」。",
+      "instructions": "退出旧版薯道，双击下载的 DMG 文件。\n把「薯道」拖到「应用程序」文件夹，按提示替换旧版。\n在「应用程序」里打开「薯道」。",
       "intro": "薯道把小红书页面和运营工具放在同一个窗口，方便你边浏览边整理选题素材。",
       "features": "用多个标签页对照不同笔记。\n在右侧面板采集笔记、查看记录。\n将整理好的记录导出为 Excel 表格。",
-      "changes": "桌面版支持多标签浏览和右侧工具面板。\n可采集笔记、查看记录并导出表格。",
+      "changes": "修复首次打开时右侧工具面板空白、无法登录的问题。",
       "safety": "此版本尚未通过 Apple 公证。仅在确认来源可信、文件未被篡改时继续。若提示有害或已损坏，请停止安装。"
     },
     {
       "id": "shudao-windows",
       "name": "薯道",
-      "version": "0.1.0",
+      "version": "0.1.1",
       "platform": "windows",
       "arch": "x64",
       "remark": "采集小红书笔记，整理后导出 Excel。",
-      "filename": "Shudao-0.1.0-windows-x64.exe",
-      "size": 88255269,
-      "sha256": "8161a44280abc49e6d94ac172b772eb65b4da3568aba2e2ffa2db32906554e48",
+      "filename": "shudao-windows-0.1.1.exe",
+      "size": 101255469,
+      "sha256": "25213c6e1b869786aed3ff0d8ea2eeb1ce7d99d3bdfdc3cd94175a355d3b1354",
       "urls": [
-        "https://dl.novaterra.cn/downloads/files/Shudao-0.1.0-windows-x64.exe",
-        "https://github.com/xftang896-cell/novaterra-downloads/releases/download/shudao-v0.1.0/Shudao-0.1.0-windows-x64.exe"
+        "https://dl.novaterra.cn/downloads/files/shudao-windows-0.1.1.exe",
+        "https://github.com/xftang896-cell/novaterra-downloads/releases/download/shudao-windows-v0.1.1/shudao-windows-0.1.1.exe"
       ],
-      "instructions": "在「下载」文件夹中双击 EXE 文件。\n按窗口提示完成安装。\n在「开始」菜单中搜索「薯道」并打开。",
+      "instructions": "退出旧版薯道，双击下载的 EXE 文件。\n按提示完成安装。\n在「开始」菜单中搜索「薯道」并打开。",
       "intro": "薯道把小红书页面和运营工具放在同一个窗口，方便你边浏览边整理选题素材。",
       "features": "用多个标签页对照不同笔记。\n在右侧面板采集笔记、查看记录。\n将整理好的记录导出为 Excel 表格。",
-      "changes": "桌面版支持多标签浏览和右侧工具面板。\n可采集笔记、查看记录并导出表格。",
+      "changes": "修复首次打开时右侧工具面板空白、无法登录的问题。",
       "safety": "此版本没有发布者签名，Windows 可能提示「未知发布者」。请确认从 dl.novaterra.cn 或 xftang896-cell.github.io 的新陆下载页获取。若安全软件报告威胁或你不确定来源，请取消运行，不要关闭防护。"
     }
   ],
