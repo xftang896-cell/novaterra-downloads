@@ -59,6 +59,26 @@
         "https://dl.novaterra.cn/downloads/files/shudao-mac-intel-0.1.2.dmg",
         "https://github.com/xftang896-cell/novaterra-downloads/releases/download/shudao-mac-intel-v0.1.2/shudao-mac-intel-0.1.2.dmg"
       ]
+    },
+    {
+      "id": "shudao-windows-portable",
+      "platform": "windows",
+      "name": "薯道",
+      "arch": "x64",
+      "remark": "采集小红书笔记，整理后导出 Excel。免安装版。",
+      "instructions": "双击下载的 EXE 文件即可打开使用。\n无需安装，退出窗口即退出程序。\n建议把文件放到固定的文件夹，方便日后更新。",
+      "intro": "薯道把小红书页面和运营工具放在同一个窗口，方便你边浏览边整理选题素材。",
+      "features": "用多个标签页对照不同笔记。\n在右侧面板采集笔记、查看记录。\n将整理好的记录导出为 Excel 表格。",
+      "changes": "首个免安装版本：下载后双击即可使用，无需安装。\n功能与安装版一致。",
+      "safety": "此版本没有发布者签名，Windows 可能提示「未知发布者」。请确认从 dl.novaterra.cn 或 xftang896-cell.github.io 的新陆下载页获取。若安全软件报告威胁或你不确定来源，请取消运行，不要关闭防护。",
+      "filename": "shudao-windows-portable-0.1.2.exe",
+      "size": 93921785,
+      "sha256": "302d4bfa44abeb2389e7fb2f267ebece890dfb45eb302f0322bd17ff61fbfb26",
+      "version": "0.1.2",
+      "urls": [
+        "https://dl.novaterra.cn/downloads/files/shudao-windows-portable-0.1.2.exe",
+        "https://github.com/xftang896-cell/novaterra-downloads/releases/download/shudao-windows-portable-v0.1.2/shudao-windows-portable-0.1.2.exe"
+      ]
     }
   ],
   "clients": [
