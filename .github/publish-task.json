@@ -1,11 +1,11 @@
 {
-  "requestId": "80f5fed6fadb44b0b54d30315f7d96a6",
+  "requestId": "7b84e235e90546f28d5e844824fc22a2",
   "files": [
     {
-      "tag": "shudao-mac-v0.1.2",
-      "filename": "shudao-mac-0.1.2.dmg",
-      "size": 134028110,
-      "sha256": "35a9e7fd7779469584bf7ef2cd44c173b6df401ed940f1e475ff4d053200cd95"
+      "tag": "shudao-windows-v0.1.2",
+      "filename": "shudao-windows-0.1.2.exe",
+      "size": 101409353,
+      "sha256": "964a7db8786e1996ee8d4635a0163e99d17a7e8e3b25ddf6769682e2bdf53302"
     }
   ]
 }
