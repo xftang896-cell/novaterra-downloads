@@ -26,7 +26,14 @@ let busy = false;
 let active;
 const requested = new URLSearchParams(location.search).get("os");
 if (["mac", "windows", "android"].includes(requested)) platform = requested;
-line.value = mirror ? "1" : "0";
+// 网页版已下线链接1（主站线路按 COS 流量计费），只保留 GitHub 线路。
+// 桌面客户端（存在 api 时）仍可在主站与备用站之间切换。
+line.value = api && !mirror ? "0" : "1";
+if (!api) {
+  line.querySelector('option[value="0"]')?.remove();
+  line.closest("label").hidden = true;
+  document.querySelectorAll(".share-actions").forEach(retireMainLink);
+}
 
 async function copyText(value) {
   if (api?.clipboardManager?.writeText) {
@@ -66,8 +73,19 @@ async function copyWithFeedback(value) {
 
 function attachShareActions(root, pkg) {
   const links = catalog.shareLinks(pkg);
-  root.querySelector(".copy-main").onclick = () => copyWithFeedback(links.main);
-  root.querySelector(".copy-github").onclick = () => copyWithFeedback(links.github);
+  const main = root.querySelector(".copy-main");
+  const github = root.querySelector(".copy-github");
+  if (api) main.onclick = () => copyWithFeedback(links.main);
+  else retireMainLink(root);
+  github.onclick = () => copyWithFeedback(links.github);
+}
+
+// 网页版隐藏链接1，只保留 GitHub 链接。
+function retireMainLink(root) {
+  const main = root.querySelector(".copy-main");
+  if (main) main.hidden = true;
+  const github = root.querySelector(".copy-github");
+  if (github) github.textContent = "复制链接";
 }
 
 // One deadline per release, shared by the card, list and direct share entry.
@@ -269,7 +287,11 @@ const picked=()=>visibleRows.filter(row=>selected.has(row.pkg.id));
 $("#batch-copy").onclick=async()=>{
   const rows=picked();
   if(!rows.length)return;
-  await copyWithFeedback(rows.map(({pkg})=>pkg.name+" · "+pkg.arch+"\n"+catalog.shareLinks(pkg).both).join("\n\n"));
+  const share = (pkg) => {
+    const links = catalog.shareLinks(pkg);
+    return api ? links.both : links.github;
+  };
+  await copyWithFeedback(rows.map(({pkg})=>pkg.name+" · "+pkg.arch+"\n"+share(pkg)).join("\n\n"));
 };
 $("#batch-get").onclick=async()=>{
   const rows=picked();
@@ -447,7 +469,7 @@ async function init() {
   } else {
     $("#other").hidden = false;
     $("#other").textContent = mirror ? "打开主站网页 ↗" : "打开备用网页 ↗";
-    $("#hint").textContent = "下载失败时，可切换下载源。";
+    $("#hint").textContent = "安装包由 GitHub 提供，国内网络下载可能较慢。";
     render();
   }
 
